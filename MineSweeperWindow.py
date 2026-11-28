@@ -6,7 +6,7 @@ from MineSweeperModel import *
 import time
 
 class MineSweeperWindow(QMainWindow):
-    def __init__(self, rows, cols, height, width, mines):
+    def __init__(self, rows: int, cols: int, height: int, width: int, mines: int):
         super(MineSweeperWindow, self).__init__()
         self.rows = rows
         self.cols = cols
@@ -54,7 +54,7 @@ class MineSweeperWindow(QMainWindow):
         # button that toggles flag mode on and off
         self.flagModeButton = QPushButton()
         self.flagModeButton.setIcon(self.flagIcon)
-        self.flagModeButton.setIconSize(QSize(self.height/self.rows-5, self.width/self.cols-2))
+        self.flagModeButton.setIconSize(QSize(int(self.height/self.rows-5), int(self.width/self.cols-2)))
         self.flagModeToggle = self.flagModeButton.clicked.connect(self.buttonClicked)
 
         # upper row of labels and flag button
@@ -76,14 +76,14 @@ class MineSweeperWindow(QMainWindow):
                 button.setProperty("myRow", row)
                 button.setProperty("myCol", col)
                 button.setIcon(QIcon("blank.png"))
-                button.setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+                button.setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
                 self.buttonPress = button.clicked.connect(self.buttonClicked)
                 self.buttons[row][col] = button
                 grid.addWidget(self.buttons[row][col], row, col)
-                grid.setColumnMinimumWidth(col, self.width/self.cols)
-                grid.setColumnStretch(col, self.width/self.cols)
-            grid.setRowMinimumHeight(row, self.height/self.rows)
-            grid.setRowStretch(row, self.height/self.rows)
+                grid.setColumnMinimumWidth(col, int(self.width/self.cols))
+                grid.setColumnStretch(col, int(self.width/self.cols))
+            grid.setRowMinimumHeight(row, int(self.height/self.rows))
+            grid.setRowStretch(row, int(self.height/self.rows))
         # grid.maximumSize()
         vLayout.addLayout(grid)
         self.hLayout.addStretch(0)
@@ -136,7 +136,7 @@ class MineSweeperWindow(QMainWindow):
         self.moves.setText(f"Moves: {str(self.model.getMoveCount())}")
         if(self.model.isAMine(row,col)):
             clicked.setIcon(self.mineIcon)
-            clicked.setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+            clicked.setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
             self.showBoard()
 
         self.revealTile(clicked, row, col)
@@ -149,7 +149,7 @@ class MineSweeperWindow(QMainWindow):
         for row in range(self.rows):
             for col in range(self.cols):
                 self.buttons[row][col].setIcon(self.blankIcon)
-                self.buttons[row][col].setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+                self.buttons[row][col].setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
 
     # reveals entire board
     def showBoard(self):
@@ -238,7 +238,7 @@ class MineSweeperWindow(QMainWindow):
                 clicked.setIcon(self.tileIcon)
                 self.showZeros(row,col)
         self.setRevealed(row,col)
-        clicked.setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+        clicked.setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
 
     # same as revealTile but doesn't call showZeros internally
     def revealTile2(self, clicked, row, col):
@@ -257,7 +257,7 @@ class MineSweeperWindow(QMainWindow):
             else:
                 clicked.setIcon(self.tileIcon)
         self.setRevealed(row,col)
-        clicked.setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+        clicked.setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
 
     # used for dealing with revealing tiles while in flagMode
     ### returns nothing
@@ -265,7 +265,7 @@ class MineSweeperWindow(QMainWindow):
         if(self.flagMode == True):
             if(self.isRevealed(row,col) == False):
                 clicked.setIcon(self.flagIcon)
-                clicked.setIconSize(QSize(self.height/self.rows-2, self.width/self.cols-2))
+                clicked.setIconSize(QSize(int(self.height/self.rows-2), int(self.width/self.cols-2)))
                 self.setRevealed(row,col)
                 self.mines.setText(f"Mines: {self.model.getMineCount(True)}")
                 self.moves.setText(f"Moves: {self.model.getMoveCount()}")
